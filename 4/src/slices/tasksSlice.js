@@ -10,7 +10,11 @@ const tasksSlice = createSlice({
   reducers: {
     addTask: (state, { payload: { task } }) => {
       // BEGIN (write your solution here)
-
+      if (!task) {
+        return;
+      }
+      const newTask = { ...task };
+      state.tasks.unshift(newTask);
       // END
     },
   },

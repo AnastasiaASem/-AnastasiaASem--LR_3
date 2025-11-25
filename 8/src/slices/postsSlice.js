@@ -17,7 +17,22 @@ const postsSlice = createSlice({
       postsAdapter.removeOne(state, payload.id),
   },
   // BEGIN (write your solution here)
+  extraReducers: (builder) => {
+    builder.addCase(usersActions.removeUser, (state, action) => {
+      const userId = action.payload;
 
+      const allPosts = Object.values(state.entities);
+
+      const filteredPosts = allPosts.filter((post) => {
+        if (!post || typeof post.author === "undefined") {
+          return true;
+        }
+        return post.author !== userId;
+      });
+
+      postsAdapter.setAll(state, filteredPosts);
+    });
+  },
   // END
 });
 

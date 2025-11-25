@@ -11,7 +11,12 @@ const commentsSlice = createSlice({
   reducers: {
     setComments(state, { payload }) {
       // BEGIN (write your solution here)
-
+      const { entities, ids } = payload || {};
+      if (!entities || !ids) {
+        return;
+      }
+      state.entities = entities;
+      state.ids = ids;
       // END
     },
   },

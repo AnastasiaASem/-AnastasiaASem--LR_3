@@ -14,7 +14,36 @@ const commentsSlice = createSlice({
     addComment: commentsAdapter.addOne,
   },
   // BEGIN (write your solution here)
+   extraReducers: (builder) => {
+    builder.addCase(usersActions.removeUser, (state, action) => {
+      const userId = action.payload;
 
+      const allComments = Object.values(state.entities);
+
+      const filteredComments = allComments.filter((comment) => {
+        if (!comment || typeof comment.author === 'undefined') {
+          return true;
+        }
+        return comment.author !== userId;
+      });
+
+      commentsAdapter.setAll(state, filteredComments);
+    });
+
+    builder.addCase(postsActions.removePost, (state, action) => {
+      const post = action.payload;
+
+      const commentIds = (post && Array.isArray(post.comments))
+        ? post.comments
+        : [];
+
+      if (commentIds.length === 0) {
+        return;
+      }
+
+      commentsAdapter.removeMany(state, commentIds);
+    });
+  },
   // END
 });
 

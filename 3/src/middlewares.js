@@ -9,7 +9,31 @@ const logger = (store) => (next) => (action) => {
 
 const addDate = (store) => (next) => (action) => {
   // BEGIN (write your solution here)
+if (!action || !action.type) {
+    return next(action);
+  }
+  if (action.type === "TASK_ADD") {
+    const payload = action.payload || {};
+    const task = payload.task;
+    if (!task) {
+      return next(action);
+    }
+    const today = new Date();
+    const formattedDate = today.toLocaleDateString("ru-RU");
+    const newTask = { ...task };
+    newTask.text = `Задача на ${formattedDate}: ${task.text}`;
 
+    const newAction = {
+      ...action,
+      payload: {
+        ...payload,
+        task: newTask,
+      },
+    };
+
+    return next(newAction);
+  }
+  return next(action);
   // END
 };
 
